@@ -6,6 +6,9 @@ _Simplex descriptor_ - the number of identical simplexes in the structure.
 ### Project description
 This is an open-source implementation of software which calculates simplex descriptors for single compounds and their mixtures of arbitrary composition.
 
+### Important note
+This version of software calculates only 2D simplex descriptors. So it cannot take into account stereochemistry of compounds. This is in todo list.
+
 ### Parameters and examples
 
 ### References
