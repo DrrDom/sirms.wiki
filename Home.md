@@ -3,6 +3,9 @@ Simplex representation of molecular structure (SiRMS) - a chemoinformatic tool f
 _Simplex_ - tetraatomic fragment of ﬁxed composition, structure, chirality and symmetry.  
 _Simplex descriptor_ - the number of identical simplexes in the structure.
 
+### Project description
+This is an open-source implementation of software which calculates simplex descriptors for single compounds and their mixtures of arbitrary composition.
+
 ### Parameters and examples
 
 ### References
