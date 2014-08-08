@@ -76,7 +76,7 @@ Shows details on the screen about calculation process.
   
 **-x, --noH**  
 Use: -x  
-If set this flag then only non-hydrogen atoms will be considered during descriptors calculation. Can significantly increase calculation speed.  
+If set this flag then only non-hydrogen atoms will be considered during descriptors calculation. Can significantly increase calculation speed at the cost of somewhat lower discriminative ability of descriptors set.  
   
 **-f, --fragments**  
 Use: -f fragments.txt  
