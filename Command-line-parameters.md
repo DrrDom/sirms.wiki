@@ -45,12 +45,12 @@ chg=-0.5<0<0.5
 This means that for "chg" property four bins will be created and atoms of the first bin (having charge less then or equal -0.5) will be marked by label "A", atoms from the second bin (having charge in the range (-0.5;0]) will be marked by label "B" and so on.  
   
 **-t, --types**  
-Use: -t extended
+Use: -t extended  
 There are three possible options "all", "extended", "bounded". Default value "all".  
 11 base simplex types are available depending on connections between atoms in simplexes. Bounded types include simplexes in which all atoms connected (e.g. CC(C)C or CCCC or C1CC1C, etc in SMILES notation). Extended types include additionally some simplexes in which not all atoms connected (e.g. CCC.C or CC.CC in SMILES notation), but not include simplexes like C.C.C.C and CC.C.C (consisting of three and four disconnected fragments). All types include all 11 possible types of simplexes. The last option requires more time to compute simplex descriptors.  
   
 **-m, --mixtures**  
-Use: -m mixtures.txt
+Use: -m mixtures.txt  
 This option specify the path to the file containing information about composition of mixtures. It should be used if you need to calculate descriptors for mixtures of chemical compounds. File format:  
 ```Textile
 !relative ratio
@@ -62,8 +62,8 @@ i-propanol	cyclopentanone	2	1
 The first line contains one of the two possible options "!relative ratio" or "!absolute ratio". Depending on this mixture simplex descriptors will be weighted differently.  Next lines contains tab-separated name of components from sdf input file and their amount in relative units (relative ratio) or in molar units (absolute ratio). You may specify mixtures with different number of compounds in a single file.  
   
 **-r, --mix_ordered**  
-Use: -r
+Use: -r  
 If set this flag then program will distinguish components in mixtures by their order in mixtures.txt file and mixtures ethanol:acetone and acetone"ethanol will be considered as different and will have different descriptors. This option can be useful if you confident that components have different roles, e.g. host-guest complexes, ligand-receptor complexes, etc.  
   
 **-c, --ncores**  
-Use: -c 2
+Use: -c 2  
