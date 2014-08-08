@@ -63,7 +63,7 @@ The first line contains one of the two possible options "!relative ratio" or "!a
   
 **-r, --mix_ordered**  
 Use: -r  
-If set this flag then program will distinguish components in mixtures by their order in mixtures.txt file and mixtures ethanol:acetone and acetone"ethanol will be considered as different and will have different descriptors. This option can be useful if you confident that components have different roles, e.g. host-guest complexes, ligand-receptor complexes, etc.  
+If set this flag then program will distinguish components in mixtures by their order in mixtures.txt file and mixtures ethanol:acetone and acetone:ethanol will be considered as different and will have different descriptors. Otherwise the order of components in a mixture.txt file will not influence calculated descriptors. This option can be useful if you confident that components have different roles, e.g. host-guest complexes, ligand-receptor complexes, etc.  
   
 **-c, --ncores**  
 Use: -c 2  
