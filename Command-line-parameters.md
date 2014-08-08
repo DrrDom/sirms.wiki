@@ -67,3 +67,5 @@ If set this flag then program will distinguish components in mixtures by their o
   
 **-c, --ncores**  
 Use: -c 2  
+Default value - "all". Specify the number of cores to calculate descriptors in parallel. You may use "all" which will utilizes all available cores on the machine. You may specify any positive integer value which means that descriptors for single compounds and descriptors for mixtures will be calculated on that number of cores. You may also specify any negative integer value which means that calculation of single compounds will be performed on a single core, but descriptors of the mixtures will be calculated on a specified number of cores.  
+The last option is recommended, because single compounds are usually contain small number of atoms (<60-80) and descriptors are calculated very fast, but at the same time there is a significant overhead when such small chunks of data distributed over multiple cores.  
