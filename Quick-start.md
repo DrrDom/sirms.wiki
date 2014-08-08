@@ -17,7 +17,7 @@ Files "molecules.chg" with pre-calculated atomic charges and "setup.txt" with se
 `sirms.py -i example/molecules.sdf -o example/output05.txt -x`  
 
 6. Calculate all possible simplex descriptors for the compounds mixtures with atoms represented by elements on several cores with detailed progress.  
-`sirms.py -i example/molecules.sdf -o example/output06.txt -m examples/mixtures.txt -c -2 -v`  
+`sirms.py -i example/molecules.sdf -o example/output06.txt -m example/mixtures.txt -c -2 -v`  
 Negative value of the number of cores means that descriptors for single compound will be calculated on a single core and descriptors for mixtures will be calculated on two cores.
 
 7. Calculate all possible simplex descriptors for the compounds mixtures with atoms represented by elements. Roles of components are known and should be taken into account during descriptors calculation.  
