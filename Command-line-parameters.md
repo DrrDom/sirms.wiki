@@ -33,7 +33,7 @@ ethanol
 n-butanol
 ...  
 ```  
-The first line is necessary and but can contains arbitrary text. "---" is a separator between single compounds records. Each record starts from the name of compounds tne all next lines contain atom number and corresponding value separated by one or more spaces.  
+The first line is necessary and but can contains arbitrary text. "---" is a separator between single compounds records. Each record starts from the name of compounds, all next lines consist of atom number and corresponding value separated by one or more spaces.  
   
 E.g. you want to include information about charges into description calculation and you have an input file "structures.sdf". Then you need to calculate partial atomic charges and create in the same folder file "structures.chg". Since the atomic characteristics are continuous values they should be split on bins, and each bin will receive its own label starting from "A" and so on. To specify threshold for bins you need to create file "setup.txt", each line has following format:  
 ```Textile  
