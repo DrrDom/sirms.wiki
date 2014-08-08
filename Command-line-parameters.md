@@ -60,3 +60,10 @@ i-propanol	butanone-2	1	3
 i-propanol	cyclopentanone	2	1
 ```  
 The first line contains one of the two possible options "!relative ratio" or "!absolute ratio". Depending on this mixture simplex descriptors will be weighted differently.  Next lines contains tab-separated name of components from sdf input file and their amount in relative units (relative ratio) or in molar units (absolute ratio). You may specify mixtures with different number of compounds in a single file.  
+  
+**-r, --mix_ordered**  
+Use: -r
+If set this flag then program will distinguish components in mixtures by their order in mixtures.txt file and mixtures ethanol:acetone and acetone"ethanol will be considered as different and will have different descriptors. This option can be useful if you confident that components have different roles, e.g. host-guest complexes, ligand-receptor complexes, etc.  
+  
+**-c, --ncores**  
+Use: -c 2
