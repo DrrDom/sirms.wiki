@@ -69,3 +69,19 @@ If set this flag then program will distinguish components in mixtures by their o
 Use: -c 2  
 Default value - "all". Specify the number of cores to calculate descriptors in parallel. You may use "all" which will utilizes all available cores on the machine. You may specify any positive integer value which means that descriptors for single compounds and descriptors for mixtures will be calculated on that number of cores. You may also specify any negative integer value which means that calculation of single compounds will be performed on a single core, but descriptors of the mixtures will be calculated on a specified number of cores.  
 The last option is recommended, because single compounds are usually contain small number of atoms (<60-80) and descriptors are calculated very fast, but at the same time there is a significant overhead when such small chunks of data distributed over multiple cores.  
+  
+**-v, --verbose**  
+Use: -v  
+Shows details on the screen about calculation process.  
+  
+**-x, --noH**  
+Use: -x  
+If set this flag then only non-hydrogen atoms will be considered during descriptors calculation. Can significantly increase calculation speed.  
+  
+**-f, --fragments**  
+Use: -f fragments.txt  
+Set the path to the text file which contains information about fragments which should be excluded from the structure of compound during descriptors calculation. File format:
+```Textile
+cyclopentanone	carbocycle	1	2	3	4	5
+```
+There is no header in the file. Each line is a tab-separated and contained compound name, fragment name and indexes of atoms belonging to the named fragment which will be excluded at descriptor generation process. This option is useful if you want to estimate contribution of separate fragments into the target property.
