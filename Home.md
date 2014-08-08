@@ -12,6 +12,6 @@ This version of software calculates only 2D simplex descriptors. So it cannot ta
 ### Parameters and examples
 
 ### References
-Kuz’min, V. E.; Artemenko, A. G.; Polischuk, P. G.; Muratov, E. N.; Khromov, A. I.; Liahovskiy, A. V.; Andronati, S. A.; Makan, S. Y. Hierarchic System of QSAR Models (1D-4D) on the Base of Simplex Representation of Molecular Structure - _Journal of Molecular Modelling_, **2005**, 11, 457-467.  
-Kuz’min, V. E.; Artemenko, A. G.; Muratov, E. N. Hierarchical QSAR technology based on the Simplex representation of molecular structure - _Journal of Computer-Aided Molecular Design_, **2008**, Volume 22, Issue 6-7, 403-421.  
-Kuz’min, V. E.; Artemenko, A. G.; Muratov, E. N.; Polischuk, P. G.; Ognichenko, L. N.; Liahovsky, A. V.; Hromov, A. I.; Varlamova, E. V. Virtual Screening and Molecular Design Based on Hierarchical QSAR Technology - _Recent Advances in QSAR Studies, Challenges and Advances in Computational Chemistry and Physics_, Volume 8, **2010**, 127-176 
+1. Kuz’min, V. E.; Artemenko, A. G.; Polischuk, P. G.; Muratov, E. N.; Khromov, A. I.; Liahovskiy, A. V.; Andronati, S. A.; Makan, S. Y. Hierarchic System of QSAR Models (1D-4D) on the Base of Simplex Representation of Molecular Structure - _Journal of Molecular Modelling_, **2005**, 11, 457-467.  
+2. Kuz’min, V. E.; Artemenko, A. G.; Muratov, E. N. Hierarchical QSAR technology based on the Simplex representation of molecular structure - _Journal of Computer-Aided Molecular Design_, **2008**, Volume 22, Issue 6-7, 403-421.  
+3. Kuz’min, V. E.; Artemenko, A. G.; Muratov, E. N.; Polischuk, P. G.; Ognichenko, L. N.; Liahovsky, A. V.; Hromov, A. I.; Varlamova, E. V. Virtual Screening and Molecular Design Based on Hierarchical QSAR Technology - _Recent Advances in QSAR Studies, Challenges and Advances in Computational Chemistry and Physics_, Volume 8, **2010**, 127-176 
