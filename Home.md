@@ -6,11 +6,11 @@ _Simplex descriptor_ - the number of identical simplexes in the structure.
 ### Project description
 This is an open-source implementation of software which calculates simplex descriptors for single compounds and their mixtures of arbitrary composition.
 
-### Important note
-This version of software calculates only 2D simplex descriptors. So it cannot take into account stereochemistry of compounds. This is in todo list.
-
-### Parameters and examples
-
+### Important notes
+1. This version of software calculates only 2D simplex descriptors.  
+2. Structures in sdf file should have titles.
+3. Standardization is absolutely necessary to obtain reliable results. Use Chemaxon Standardizer for example.  
+  
 ### References
 1. Kuz’min, V. E.; Artemenko, A. G.; Polischuk, P. G.; Muratov, E. N.; Khromov, A. I.; Liahovskiy, A. V.; Andronati, S. A.; Makan, S. Y. Hierarchic System of QSAR Models (1D-4D) on the Base of Simplex Representation of Molecular Structure - _Journal of Molecular Modelling_, **2005**, 11, 457-467.  
 2. Kuz’min, V. E.; Artemenko, A. G.; Muratov, E. N. Hierarchical QSAR technology based on the Simplex representation of molecular structure - _Journal of Computer-Aided Molecular Design_, **2008**, Volume 22, Issue 6-7, 403-421.  
