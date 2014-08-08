@@ -2,18 +2,21 @@
 Displays help page in console.
   
 ### Mandatory arguments:
-**-i input.sdf, --in input.sdf**  
+**-i, --in**  
+Use: -i input.sdf
 Path to the sdf-file, containing single compounds.  
   
-**-o output.txt, --out output.txt**  
+**-o, --out**  
+Use: -o output.txt
 Path to the output tab-separated text file, where calculated descriptors will be saved. It contains compounds in rows and descriptors in columns. The first line of the file is a header containing the names of descriptors, the first column contains the names of compounds.  
   
 ### Optional arguments:
 **-n, --nodict**  
+Use: -n
 Project folder contains json-file, which is a dictionary of precomputed simplexes. By default the orgram use this dictionary to speed to calculation. But there is a limitation - only single (1), double (2), triple (3) and aromatic (4) bond types are allowed. If you have other bond types in your structures then set this flag. After that calculation will begin slower (~2-3x) but will be able to handle any bond type.
   
 **-d [space-separated list of keywords], --diff [space-separated list of keywords]**  
-Example to use **-d elm chg**  
+Use: -d elm chg  
 By default each atom in simplex is marked by the corresponding element symbol. To extend the structure representation to capture important potential interactions there is an opportunity to mark atoms according to their properties (e.g. partial atomic charge, polarizability, etc). To do this user should prepare file of specific format and name. Name of the file should coincide with the name of input sdf-file and has a unique extension, which will be used as a keyword.  
 File format:  
 ```Textile  
@@ -39,4 +42,21 @@ E.g. you want to include information about charges into description calculation 
 ```Textile  
 chg=-0.5<0<0.5  
 ```  
-This means that for "chg" property four bins will be created and atoms of the first bin (having charge less then or equal -0.5) will be marked by label "A", atoms from the second bin (having charge in the range (-0.5;0]) will be marked by label "B" and so on.
+This means that for "chg" property four bins will be created and atoms of the first bin (having charge less then or equal -0.5) will be marked by label "A", atoms from the second bin (having charge in the range (-0.5;0]) will be marked by label "B" and so on.  
+  
+**-t, --types**  
+Use: -t extended
+There are three possible options "all", "extended", "bounded". Default value "all".  
+11 base simplex types are available depending on connections between atoms in simplexes. Bounded types include simplexes in which all atoms connected (e.g. CC(C)C or CCCC or C1CC1C, etc in SMILES notation). Extended types include additionally some simplexes in which not all atoms connected (e.g. CCC.C or CC.CC in SMILES notation), but not include simplexes like C.C.C.C and CC.C.C (consisting of three and four disconnected fragments). All types include all 11 possible types of simplexes. The last option requires more time to compute simplex descriptors.  
+  
+**-m, --mixtures**  
+Use: -m mixtures.txt
+This option specify the path to the file containing information about composition of mixtures. It should be used if you need to calculate descriptors for mixtures of chemical compounds. File format:  
+```Textile
+!relative ratio
+ethanol	acetone	1	1
+n-butanol	acetone	1	2
+i-propanol	butanone-2	1	3
+i-propanol	cyclopentanone	2	1
+```  
+The first line contains one of the two possible options "!relative ratio" or "!absolute ratio". Depending on this mixture simplex descriptors will be weighted differently.  Next lines contains tab-separated name of components from sdf input file and their amount in relative units (relative ratio) or in molar units (absolute ratio). You may specify mixtures with different number of compounds in a single file.  
