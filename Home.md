@@ -9,7 +9,7 @@ This is an open-source implementation of software which calculates simplex descr
 ### Important notes
 1. This version of software calculates only 2D simplex descriptors.  
 2. Structures in sdf file should have titles.
-3. Standardization is absolutely necessary to obtain reliable results. Use Chemaxon Standardizer for example.  
+3. Standardization of compounds structures before descriptors calculation is absolutely necessary to obtain reliable results (e.g. Chemaxon Standardizer).  
   
 ### References
 1. Kuz’min, V. E.; Artemenko, A. G.; Polischuk, P. G.; Muratov, E. N.; Khromov, A. I.; Liahovskiy, A. V.; Andronati, S. A.; Makan, S. Y. Hierarchic System of QSAR Models (1D-4D) on the Base of Simplex Representation of Molecular Structure - _Journal of Molecular Modelling_, **2005**, 11, 457-467.  
