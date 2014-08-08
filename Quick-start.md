@@ -1,4 +1,4 @@
-Files which are used for demonstration located in `examples` dir of the repository.  
+Files which are used for demonstration located in `example` dir of the repository.  
   
 1. Calculate all possible simplex descriptors for the set of single compounds with atoms represented by elements.  
 `sirms.py -i example/molecules.sdf -o example/output01.txt`  
