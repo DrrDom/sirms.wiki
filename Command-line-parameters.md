@@ -1,69 +1,88 @@
-**-h, --help**  
+`-h, --help`  
 Displays help page in console.
   
-### Mandatory arguments:
-**-i, --in**  
-Use: -i input.sdf
-Path to the sdf-file, containing single compounds.  
+`-i, --in`  
+Use: -i input.sdf  
+Path to the sdf-file containing single compounds.  
   
-**-o, --out**  
-Use: -o output.txt
-Path to the output tab-separated text file, where calculated descriptors will be saved. It contains compounds in rows and descriptors in columns. The first line of the file is a header containing the names of descriptors, the first column contains the names of compounds.  
+`-o, --out`  
+Use: -o output.txt  
+Path to the output text file, where calculated descriptors will be saved.  
+
+`-b, --output_format`  
+Use: -b svm  
+format of output file with calculated descriptors (txt|svm). Txt is ordinary tab-separated text file. It contains compounds in rows and descriptors in columns. The first line of the file is a header containing the names of descriptors, the first column contains the names of compounds. Svm is a sparse format, two additional files will be saved with extensions .colnames and .rownames. Default: txt.
   
-### Optional arguments:
-**-n, --nodict**  
-Use: -n
-Project folder contains json-file, which is a dictionary of precomputed simplexes. By default the orgram use this dictionary to speed to calculation. But there is a limitation - only single (1), double (2), triple (3) and aromatic (4) bond types are allowed. If you have other bond types in your structures then set this flag. After that calculation will begin slower (~2-3x) but will be able to handle any bond type.
+`-a, --atoms_labeling`  
+Use: -a elm none  
+list of atom labeling schemes separated by space. Built-in scheme is element (elm) and topology (none). To include other schemes user should specify the name of the corresponding property value identical to the name of SDF field, which contains calculated atomic properties. Fields names are case-sensitive. For RDF/RXN input files only built-in types can be used at that moment. Default: elm.  
   
-**-d [space-separated list of keywords], --diff [space-separated list of keywords]**  
-Use: -d elm chg  
-By default each atom in simplex is marked by the corresponding element symbol. To extend the structure representation to capture important potential interactions there is an opportunity to mark atoms according to their properties (e.g. partial atomic charge, polarizability, etc). To do this user should prepare file of specific format and name. Name of the file should coincide with the name of input sdf-file and has a unique extension, which will be used as a keyword.  
-File format:  
+Since atomic characteristics can be continuous values (e.g. charges) they should be split on bins, and each bin will receive its own label starting from "A" and so on. To specify threshold for bins you need to create a file "setup.txt" in the directory with your input file, each line has following format:  
 ```Textile  
-First line contains arbitrary text which explains file content, e.g. atom charge  
----  
-ethanol
-1 -0.04070090
-2  0.06030813
-3 -0.23511719
-4  0.01623916
-5  0.01623916
-6  0.01623916
-7  0.02312202
-8  0.02312202
-9  0.12054842
----
-n-butanol
-...  
+CHARGE=-0.5<0<0.5  
 ```  
-The first line is necessary and but can contains arbitrary text. "---" is a separator between single compounds records. Each record starts from the name of compounds, all next lines consist of atom number and corresponding value separated by one or more spaces.  
+This means that for property named CHARGE four bins will be created and atoms of the first bin (having charge less then or equal -0.5) will be marked by label "A", atoms from the second bin (having charge in the range (-0.5;0]) will be marked by label "B" and so on.  
   
-E.g. you want to include information about charges into description calculation and you have an input file "structures.sdf". Then you need to calculate partial atomic charges and create in the same folder file "structures.chg". Since the atomic characteristics are continuous values they should be split on bins, and each bin will receive its own label starting from "A" and so on. To specify threshold for bins you need to create file "setup.txt", each line has following format:  
-```Textile  
-chg=-0.5<0<0.5  
-```  
-This means that for "chg" property four bins will be created and atoms of the first bin (having charge less then or equal -0.5) will be marked by label "A", atoms from the second bin (having charge in the range (-0.5;0]) will be marked by label "B" and so on.  
+`--min_atoms`  
+Use: --min_atoms 2  
+The minimal number of atoms in fragments. Default: 4  
   
-**-t, --types**  
-Use: -t extended  
-There are three possible options "all", "extended", "bounded". Default value "all".  
-11 base simplex types are available depending on connections between atoms in simplexes. Bounded types include simplexes in which all atoms connected (e.g. CC(C)C or CCCC or C1CC1C, etc in SMILES notation). Extended types include additionally some simplexes in which not all atoms connected (e.g. CCC.C or CC.CC in SMILES notation), but not include simplexes like C.C.C.C and CC.C.C (consisting of three and four disconnected fragments). All types include all 11 possible types of simplexes. The last option requires more time to compute simplex descriptors.  
+`--max_atoms`  
+Use: --max_atoms 6  
+The maximum number of atoms in fragments. Default: 4  
   
-**-m, --mixtures**  
+`--min_components`  
+Use: --min_components 1  
+The minimal number of disconnected groups of atoms in the fragment. Default: 1 (means fully connected fragments).  
+  
+`--max_components`  
+Use: --max_components 2  
+The maximal number of disconnected groups of atoms in the fragment. Default: 2. Note: increasing of this value may lead to combinatorial explosion and slow calculations.  
+  
+`-q, --quasi_mix`  
+Use: -q  
+calculate quasi-mixture descriptors for single compounds  
+  
+`-m, --mixtures`  
 Use: -m mixtures.txt  
-This option specify the path to the file containing information about composition of mixtures. It should be used if you need to calculate descriptors for mixtures of chemical compounds. File format:  
+text file containing list of mixtures of components and their ratios. Names of components should be the same as in the input.sdf file.
+  
+File format (all values are tab-separated):  
 ```Textile
-!relative ratio
 ethanol	acetone	1	1
 n-butanol	acetone	1	2
 i-propanol	butanone-2	1	3
-i-propanol	cyclopentanone	2	1
+i-propanol	cyclopentanone	butanone-2	2	1	1
 ```  
-The first line contains one of the two possible options "!relative ratio" or "!absolute ratio". Depending on this mixture simplex descriptors will be weighted differently.  Next lines contains tab-separated name of components from sdf input file and their amount in relative units (relative ratio) or in molar units (absolute ratio). You may specify mixtures with different number of compounds in a single file.  
+You may specify mixtures with different number of compounds in a single file.  
   
-**-r, --mix_ordered**  
+`--min_mix_components`  
+Use: --min_mix_components 2  
+The minimal number of components which contribute to mixture fragments. Default: 2 (and cannot be less).  
+
+`--max_mix_components`  
+Use: --max_mix_components 3  
+The maximal number of molecules which contribute to mixture fragments. Default: 2 (take into account only binary interactions in a mixture).  
+  
+`--descriptors_transformation`  
+Use: --descriptors_transformation rel  
+Possible values: num|rel|both.  
+num: numbers of fragments (for single compounds) or number of fragments combinations weighted by their molar ratios (for mixtures).   
+prob: final value of descriptors are divided on sum of all descriptors to represent the relative frequency of occurring of fragments combinations. Descriptors for single compounds and mixtures are weighted separately.  
+both: will generate both types of descriptors. Default: num.  
+  
+`--mix_type`  
+Use: --mix_type rel  
+Possible values: abs|rel  
+abs: means that amount of components given in a mixture file will be considered as is.  
+rel: means that amount of components given in a mixture file will be taken as relative amount and will be scaled to the sum of 1. Default: abs.  
+
+
+`-r, --mix_ordered`  
 Use: -r  
-If set this flag then program will distinguish components in mixtures by their order in mixtures.txt file and mixtures ethanol:acetone and acetone:ethanol will be considered as different and will have different descriptors. Otherwise the order of components in a mixture.txt file will not influence calculated descriptors. This option can be useful if you confident that components have different roles, e.g. host-guest complexes, ligand-receptor complexes, etc.  
+if set this flag the mixtures will be considered ordered, otherwise as unordered. In ordered mixtures role of each component is known and position of a component in a mixture description file will be taken into account. In unordered mixtures all components are equitable and their roles don't depend on their positions in mixture description. Used only in combination with -m key.  
+  
+In ordered mixtures the mixture of ethanol:acetone (1:1) and acetone:ethanol (1:1) are two different mixtures and will result in different descriptors. In descriptor names the index of a component in the mixture will precede the atom labels in SMILES part (e.g. `1C-1C.2C=2O`). This option can be useful if you confident that components have different roles, e.g. host-guest complexes, ligand-receptor complexes, etc.  
   
 **-c, --ncores**  
 Use: -c 2  
