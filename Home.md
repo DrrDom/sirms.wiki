@@ -1,18 +1,18 @@
 ### SiRMS
 Simplex representation of molecular structure (SiRMS) - a chemoinformatic tool for calculation of simplex descriptors.  
 _Simplex_ - tetraatomic fragment of ﬁxed composition, structure, chirality and symmetry.  
-_Simplex descriptor_ - the number of identical simplexes in the structure.
+_Simplex descriptor_ - the number of identical simplexes in the structure.  
 Starting from the version 1.0.0 the support of fragments with any number of atoms was added.
 
 ### Project description
 This is an open-source implementation of software which calculates simplex (fragment) descriptors for:
 * single compounds
 * quasi-mixtures of single compounds
-* compounds mixtures of any complexity
+* compound mixtures of any complexity
 * chemical reactions
 
 ### Important notes
-1. This version of software calculates only 2D simplex descriptors.  
+1. This version of software calculates only 2D descriptors.  
 2. Standardization of compounds structures before descriptors calculation is absolutely necessary to obtain reliable results (e.g. Chemaxon Standardizer).  
   
 ### References
