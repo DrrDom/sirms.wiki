@@ -1,4 +1,4 @@
 **[[Home]]**  
 **[[Command line parameters]]**  
-**[[Quick start]]**  
+**[[Quick start examples]]**  
 **[[Descriptors notation]]**  
