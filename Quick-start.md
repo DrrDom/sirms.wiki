@@ -1,13 +1,14 @@
-Files which are used for demonstration located in `example` dir of the repository.  
+Files which are used for demonstration are located in `example` dir of the repository.  
   
-1. Calculate all possible simplex descriptors for the set of single compounds with atoms represented by elements.  
+1. Default call is used to calculate simplex descriptors of single compounds with atoms labelled by elements. Only tatraatomic fragments fully connected or consisting of two disconnected parts will be calculated.  
 `sirms.py -i example/molecules.sdf -o example/output01.txt`  
   
-2. Calculate simplex descriptors of extended type for the set of compounds with atoms represented by elements.  
-`sirms.py -i example/molecules.sdf -o example/output02.txt -t extended`  
+2. Calculate counts of fragments with 2 to 6 atoms labelled by element and consisting of maximum two disconnected parts.  
+`sirms.py -i example/molecules.sdf -o example/output02.txt --min_atoms 2 --max_atoms 6`  
   
-3. Calculate all possible simplex descriptors for the set of single compounds with atoms represented by elements and partial atomic charges.  
-`sirms.py -i example/molecules.sdf -o example/output03.txt -d elm chg`  
+3. Calculate counts of fragments with 2 to 5 atoms labelled by partial atomic charge, lipophilicity, hydrogen bonding and refractivity. Fragments contain up to two disconnected parts.  
+* First let's generate atomic properties using external program (Chemaxon cxcalc)  
+`/utilities/calc_atomic_properties_chemaxon.py -i example/molecules.sdf -o example/molecules_labeled.sdf`  
 Files "molecules.chg" with pre-calculated atomic charges and "setup.txt" with settings of label generation for charges should be in the same directory along the input sdf=file.  
 
 4. Calculate all possible simplex descriptors for the set of single compounds with atoms represented by elements on all available cores with detailed progress.  
