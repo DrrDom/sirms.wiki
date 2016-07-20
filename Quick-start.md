@@ -25,8 +25,14 @@ Several additional fields appeared in the new sdf-file which contain values of a
   
 ### Quasi-mixture descriptors of single compounds  
   
-6. Calculate quasi-mixture descriptors for single compounds. Fragments will contain from 2 to 6 atoms labelled by charge, lipophilicity and hydrogen bonding with suppressed hydrogens.  
-`sirms.py -i example/molecules_labeled.sdf -o example/output05.txt --min_atoms 2 --max_atoms 6 -q -x -a CHARGE LOGP HB`  
+1. Calculate quasi-mixture descriptors for single compounds. Fragments will contain from 2 to 6 atoms labelled by charge, lipophilicity and hydrogen bonding with suppressed hydrogens.  
+`sirms.py -i example/molecules_labeled.sdf -o example/output06.txt --min_atoms 2 --max_atoms 6 -q -x -a CHARGE LOGP HB`  
   
 ### Mixture descriptors  
+  
+1. Calculate mixture descriptors for mixtures specified in the external file `mixtures.txt`. Fragments will contain from 2 to 4 atoms labelled by element and consisting of up to two disconnected parts. Only pair-wise interaction of components will be taken into account by default.  
+`sirms.py -i example/molecules.sdf -o example/output07.txt --min_atoms 2 -m example/mixtures.txt`  
+  
+2. Calculate mixture descriptors taking into account pair-wise and triple-wise component interactions. Fragments will contain 2 to 6 atoms labelled by element, charge, lipophilicity and hydrogen bonding. Hydrogens are suppressed.  
+`sirms.py -i example/molecules_labeled.sdf -o example/output08.txt --min_atoms 2 --max_atoms 6 -m example.mixtures.txt -x -a elm CHARGE LOGP HB --max_mix_components 3`  
   
