@@ -34,5 +34,13 @@ Several additional fields appeared in the new sdf-file which contain values of a
 `sirms.py -i example/molecules.sdf -o example/output07.txt --min_atoms 2 -m example/mixtures.txt`  
   
 2. Calculate mixture descriptors taking into account pair-wise and triple-wise component interactions. Fragments will contain 2 to 6 atoms labelled by element, charge, lipophilicity and hydrogen bonding. Hydrogens are suppressed.  
-`sirms.py -i example/molecules_labeled.sdf -o example/output08.txt --min_atoms 2 --max_atoms 6 -m example.mixtures.txt -x -a elm CHARGE LOGP HB --max_mix_components 3`  
+`sirms.py -i example/molecules_labeled.sdf -o example/output08.txt --min_atoms 2 --max_atoms 6 -m example/mixtures.txt -x -a elm CHARGE LOGP HB --max_mix_components 3`  
   
+3. Calculate ordered mixture descriptor when role of components are known and the position of the component in the mixture description file determines its role. Only tetraatomic fragments labelled by elements will be calculated.  
+`sirms.py -i example/molecules.sdf -o example/output09.txt -m example/mixtures.txt -r`  
+  
+4. Calculate mixture descriptors taking into account self-association of components.  
+`sirms.py -i example/molecules.sdf -o example/output09.txt -m example/mixtures.txt --self_association`  
+  
+5. Calculate mixture descriptors considering amounts specified in the mixture description file as relative values.  
+`sirms.py -i example/molecules.sdf -o example/output09.txt -m example/mixtures.txt --mix_type rel`  
