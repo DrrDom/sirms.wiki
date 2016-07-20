@@ -1,5 +1,7 @@
 Files which are used for demonstration are located in `example` dir of the repository. Switch to this dir and run following scripts.  
   
+Note: structures should be standardized first, because calculated descriptors are fragment ones they may vary with different representation of compounds structures.  
+  
 ### Descriptors of single compounds  
   
 1. Default call is used to calculate simplex descriptors of single compounds with atoms labelled by elements. Only tatraatomic fragments fully connected or consisting of two disconnected parts will be calculated.  
@@ -33,7 +35,7 @@ Several additional fields appeared in the new sdf-file which contain values of a
 2. The same as above considering components amounts as relative values and taking into account pair-wise and triple-wise interaction of components with self-association.  
 `../sirms.py -i molecules_labeled.sdf -o output07.txt --min_atoms 2 --max_atoms 6 -a elm CHARGE HB LOGP -x -m mixtures.txt --max_mix_components 3 --mix_self_association --mix_type rel`  
   
-3. Calculate ordered mixture descriptor when role of components are known and the position of the component in the mixture description file determines its role. Fragments with 2 to 6 atoms with suppressed hydrogens will be generated.  
+3. Calculate ordered mixture descriptors when the role of components are known and the position of the component in the mixture description file determines its role. Fragments with 2 to 6 atoms with suppressed hydrogens will be generated.  
 `../sirms.py -i molecules.sdf -o output08.txt --min_atoms 2 --max_atoms 6 -x -r -m mixtures.txt`  
     
 ### Reaction descriptors  
@@ -41,8 +43,8 @@ Several additional fields appeared in the new sdf-file which contain values of a
 They are similar to mixture descriptors except only labelling by elements is available at this moment.  
   
 1. Generate reaction descriptors concatenating reactant and product mixture descriptors. Fragments will contain 2 to 6 atoms labelled by elements.  
-`sirms.py -i example/e2.rdf -o example/output12.txt --min_atoms 2 --max_atoms 6`  
+`../sirms.py -i e2.rdf -o output09.txt --min_atoms 2 --max_atoms 6`  
 
   
-2. Calculate reaction descriptors as a difference between mixture descriptors of product and mixture descriptors of reactants.  
-`sirms.py -i example/e2.rdf -o example/output13.txt --min_atoms 2 --max_atoms 6 --reaction_diff`  
+2. The same as above but reaction descriptors will be calculated as a difference between the mixture descriptors of products and the mixture descriptors of reactants.  
+`../sirms.py -i e2.rdf -o output10.txt --min_atoms 2 --max_atoms 6 --reaction_diff`  
