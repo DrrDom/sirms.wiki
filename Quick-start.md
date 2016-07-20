@@ -40,7 +40,7 @@ Several additional fields appeared in the new sdf-file which contain values of a
 `sirms.py -i example/molecules.sdf -o example/output09.txt -m example/mixtures.txt -r`  
   
 4. Calculate mixture descriptors taking into account self-association of components.  
-`sirms.py -i example/molecules.sdf -o example/output09.txt -m example/mixtures.txt --self_association`  
+`sirms.py -i example/molecules.sdf -o example/output10.txt -m example/mixtures.txt --self_association`  
   
 5. Calculate mixture descriptors considering amounts specified in the mixture description file as relative values.  
-`sirms.py -i example/molecules.sdf -o example/output09.txt -m example/mixtures.txt --mix_type rel`  
+`sirms.py -i example/molecules.sdf -o example/output11.txt -m example/mixtures.txt --mix_type rel`  
