@@ -44,3 +44,14 @@ Several additional fields appeared in the new sdf-file which contain values of a
   
 5. Calculate mixture descriptors considering amounts specified in the mixture description file as relative values.  
 `sirms.py -i example/molecules.sdf -o example/output11.txt -m example/mixtures.txt --mix_type rel`  
+  
+### Reaction descriptors  
+  
+They are similar to mixture descriptors except only labelling by elements is available at this moment.  
+  
+1. Generate reaction descriptors concatenating reactant and product mixture descriptors. Fragments will contain 2 to 6 atoms labelled by elements.  
+`sirms.py -i example/e2.rdf -o example/output12.txt --min_atoms 2 --max_atoms 6`  
+
+  
+2. Calculate reaction descriptors as a difference between mixture descriptors of product and mixture descriptors of reactants.  
+`sirms.py -i example/e2.rdf -o example/output13.txt --min_atoms 2 --max_atoms 6 --reaction_diff`  
